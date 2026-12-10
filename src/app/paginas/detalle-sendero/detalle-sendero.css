@@ -1,43 +1,4 @@
 :host {
   display: block;
-  padding: 16px;
-}
-
-.acciones {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-button {
-  padding: 8px 16px;
-  background: var(--verde);
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-button:hover {
-  background: var(--verde-hover);
-}
-
-.pestanas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin: 16px 0;
-  border-bottom: 2px solid var(--borde);
-}
-
-.pestanas a {
-  padding: 8px 16px;
-  color: var(--verde);
-  text-decoration: none;
-  border-radius: 8px 8px 0 0;
-}
-
-.pestanas a.activa {
-  background: var(--verde);
-  color: #fff;
+  padding: var(--esp-2);
 }

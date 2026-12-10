@@ -1,16 +1,23 @@
 .galeria {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+  gap: var(--esp-2);
 }
 
 figure {
   margin: 0;
+  overflow: hidden;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-1);
 }
 
 img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 8px;
+  transition: transform 0.3s;
+}
+
+figure:hover img {
+  transform: scale(1.03);
 }

@@ -1,11 +1,13 @@
 :host {
   display: block;
-  padding: 16px;
+  padding: var(--esp-2);
 }
 
 .consejos {
   display: grid;
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--esp-2);
+  margin: var(--esp-2) 0 0;
   padding: 0;
   list-style: none;
   counter-reset: paso;
@@ -13,19 +15,22 @@
 
 .consejos li {
   counter-increment: paso;
-  padding: 16px;
+  padding: var(--esp-3);
   background: var(--tarjeta-fondo);
   border: 1px solid var(--tarjeta-borde);
-  border-radius: 8px;
+  border-top: 4px solid var(--verde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-1);
 }
 
 .consejos h3 {
-  margin: 0 0 4px;
+  margin: 0 0 var(--esp-1);
   color: var(--tarjeta-titulo);
 }
 
 .consejos h3::before {
   content: counter(paso) '. ';
+  color: var(--verde-hover);
 }
 
 .consejos p {

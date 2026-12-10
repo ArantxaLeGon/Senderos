@@ -2,24 +2,39 @@ article {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--esp-1);
   height: 100%;
-  box-sizing: border-box;
-  padding: 16px;
+  padding: var(--esp-2);
   background: var(--tarjeta-fondo);
-  border: 2px solid var(--tarjeta-borde);
-  border-radius: 10px;
+  border: 1px solid var(--tarjeta-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-1);
   color: var(--tarjeta-texto);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+article:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-2);
 }
 
 h3 {
   margin: 0;
+  font-size: 1.15rem;
+}
+
+h3 a {
   color: var(--tarjeta-titulo);
-  font-size: 1.2rem;
+  text-decoration: none;
+}
+
+h3 a:hover {
+  text-decoration: underline;
 }
 
 p {
   margin: 0;
+  font-size: 0.9rem;
 }
 
 ul {
@@ -36,31 +51,19 @@ li {
   background: var(--suave);
   color: var(--verde);
   font-size: 0.8rem;
+  font-weight: 600;
   border-radius: 999px;
 }
 
 button {
   margin-top: auto;
   align-self: flex-start;
-  padding: 8px 16px;
-  background: var(--verde);
-  color: #fff;
-  border: 2px solid var(--verde);
-  border-radius: 8px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s;
-}
-
-button:hover {
-  background: var(--verde-hover);
-  border-color: var(--verde-hover);
 }
 
 article.reservado {
   background: var(--suave-claro);
   border-color: var(--verde);
-  box-shadow: 0 4px 12px #0f3d2e26;
+  box-shadow: var(--sombra-2);
 }
 
 article.reservado::before {
@@ -82,11 +85,7 @@ button.reservado {
   border-color: var(--peligro);
 }
 
-button.reservado:hover {
+button.reservado:hover:not(:disabled) {
   background: var(--peligro-suave);
   border-color: var(--peligro);
-}
-
-h3 a {
-  color: var(--tarjeta-titulo);
 }

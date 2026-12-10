@@ -1,19 +1,29 @@
 :host {
   display: block;
-  padding: 16px;
+  padding: var(--esp-2);
 }
 
-button {
-  padding: 8px 16px;
-  background: var(--verde);
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
+section {
+  max-width: 480px;
+  margin-bottom: var(--esp-2);
+  padding: var(--esp-3);
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-1);
+}
+
+section h3 {
+  margin-top: 0;
 }
 
 .salir {
   background: var(--tarjeta-fondo);
   color: var(--peligro);
-  border: 1px solid var(--peligro);
+  border-color: var(--peligro);
+}
+
+.salir:hover:not(:disabled) {
+  background: var(--peligro-suave);
+  border-color: var(--peligro);
 }
