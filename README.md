@@ -1,59 +1,94 @@
-# ArenaU
+# Senderos
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.8.
+Aplicación web de un club de montaña para explorar senderos y refugios, hecha con **Angular 22** como proyecto de la guía *Rutas en Angular 22*.
 
-## Development server
+**Autora:** Arantxa · Programa ADSO · SENA · ficha 3409872
 
-To start a local development server, run:
+## Qué hace
+
+- Lista de senderos con filtro por dificultad y orden por distancia o por nombre. Ambos quedan guardados en la URL, así que cualquier enlace abre la lista ya filtrada.
+- Detalle de cada sendero con pestañas: resumen con refugios cercanos, opiniones (con formulario), mapa, fotos y planear salida.
+- Senderos por región, favoritos con aviso cuando no hay ninguno y una mochila de objetos.
+- Refugios con detalle y una pestaña diferida con su sendero asociado.
+- Formulario de contacto y formulario para planear una salida, con aviso si se sale con cambios sin guardar.
+- Zona de guías protegida con inicio de sesión que devuelve a la página a la que se iba.
+- Mapa 3D en beta, oculto para el público (aparece como página no encontrada).
+- Página 404 propia que muestra la dirección escrita.
+
+## Tecnologías
+
+- Angular 22 (componentes standalone, signals, control flow `@if` / `@for`)
+- Enrutamiento: rutas hijas, carga diferida, guards, resolvers y parámetros como inputs
+- Signal Forms (`@angular/forms/signals`)
+- `httpResource` para cargar datos desde archivos JSON
+- Vitest para las pruebas
+
+## Cómo ejecutarlo
+
+Requiere Node.js 22 o superior.
 
 ```bash
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Abre http://localhost:4200
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Pruebas
 
 ```bash
-ng generate component component-name
+ng test --watch=false
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Hay 120 pruebas: rutas con navegación real, guards, resolvers, formularios y servicios (con un servidor HTTP falso, incluido el caso de error 500).
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Compilar para publicar
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+La salida queda en `dist/arena-u/browser`. Como es una aplicación de una sola página, el servidor debe devolver `index.html` para cualquier ruta. Para probarlo en local:
 
 ```bash
-ng test
+npx serve -s dist/arena-u/browser
 ```
 
-## Running end-to-end tests
+## Rutas
 
-For end-to-end (e2e) testing, run:
+| Ruta | Página |
+|---|---|
+| `/` | Inicio |
+| `/senderos` | Lista (`?dificultad=`, `?orden=`) |
+| `/senderos/:id` | Detalle con pestañas `resumen`, `opiniones`, `mapa`, `fotos`, `planear` |
+| `/regiones/:region` | Senderos de una región |
+| `/refugios` | Lista de refugios |
+| `/refugios/:id` | Detalle con pestañas `resumen` y `sendero` |
+| `/favoritos` | Favoritos (si no hay, redirige a la lista con aviso) |
+| `/guia` | Guía de seguridad |
+| `/acerca` | Acerca del club |
+| `/contacto` | Formulario de contacto |
+| `/login` | Acceso para guías |
+| `/admin` | Panel de guías (requiere sesión) |
+| `/mapa-3d` | Mapa 3D (solo con la función beta activa) |
+| `**` | Página no encontrada |
 
-```bash
-ng e2e
+## Estructura
+
 ```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+src/app/
+  admin/         zona de guías (carga diferida)
+  componentes/   tarjetas, insignia de distancia, formulario de opinión
+  datos/         datos de ejemplo usados en las pruebas
+  guardas/       sesión, favoritos, beta y cambios sin guardar
+  modelos/       tipos: Sendero, Refugio, Opinion, Salida
+  paginas/       una carpeta por página
+  pruebas/       ayudas compartidas para las pruebas
+  resolvers/     cargan el sendero o refugio antes de pintar la página
+  servicios/     catálogo, refugios, favoritos, mochila, sesión, config, salidas
+  utilidades/    funciones pequeñas (slug de regiones)
+public/
+  datos/         senderos.json, refugios.json y opiniones por sendero
+  fotos/         imágenes de marcador de posición
+docs/            bitácora del taller y capturas
+```
