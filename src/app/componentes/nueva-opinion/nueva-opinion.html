@@ -1,0 +1,35 @@
+<form [formRoot]="opinion">
+  <h4>Escribe tu opinión</h4>
+
+  <label>
+    Nombre
+    <input [formField]="opinion.autor" />
+  </label>
+  @if (opinion.autor().touched() && opinion.autor().invalid()) {
+    @for (e of opinion.autor().errors(); track e.kind) {
+      <small class="error">{{ e.message }}</small>
+    }
+  }
+
+  <label>
+    Opinión
+    <textarea [formField]="opinion.texto"></textarea>
+  </label>
+  @if (opinion.texto().touched() && opinion.texto().invalid()) {
+    @for (e of opinion.texto().errors(); track e.kind) {
+      <small class="error">{{ e.message }}</small>
+    }
+  }
+
+  <label>
+    Estrellas (1 a 5)
+    <input type="number" [formField]="opinion.estrellas" />
+  </label>
+  @if (opinion.estrellas().touched() && opinion.estrellas().invalid()) {
+    @for (e of opinion.estrellas().errors(); track e.kind) {
+      <small class="error">{{ e.message }}</small>
+    }
+  }
+
+  <button type="submit" [disabled]="opinion().invalid()">Publicar opinión</button>
+</form>

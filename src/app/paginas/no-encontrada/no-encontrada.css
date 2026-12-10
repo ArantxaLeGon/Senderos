@@ -1,0 +1,10 @@
+:host {
+  display: block;
+  padding: 16px;
+}
+
+code {
+  padding: 2px 6px;
+  background: var(--suave-claro);
+  border-radius: 4px;
+}

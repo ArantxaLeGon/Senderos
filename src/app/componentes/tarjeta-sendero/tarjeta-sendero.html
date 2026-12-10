@@ -1,0 +1,18 @@
+@let s= sendero();
+
+<article class="targeta">
+    <h3><a [routerLink]="['/senderos', s.id]">{{ s.nombre }}</a></h3>
+    <p>
+        <a class="region" [routerLink]="['/regiones', aSlug(s.region)]">{{ s.region }}</a> ·
+        <app-insignia-distancia [km]="s.distanciaKm"/>
+    </p>
+    @switch (s.dificultad) {
+        @case('baja'){<span class="chip baja"> Baja </span>}
+        @case('media'){<span class="chip media"> Media </span>}
+        @case('alta'){<span class="chip alta"> Alta </span>}
+        @default never;
+    }
+    <button type="button" (click)="alternar()" [attr.aria-pressed]="esFavorito()">
+        {{ esFavorito() ? '❤ En Favorito' : 'Guardar'}}
+    </button>
+</article>

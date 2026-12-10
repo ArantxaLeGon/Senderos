@@ -1,0 +1,15 @@
+<h2>Panel de guías</h2>
+<p>Hola, {{ sesion.nombre() }}.</p>
+
+<section>
+  <h3>Función beta: mapa 3D</h3>
+  @if (config.beta()) {
+    <p>La función beta está activa. <a routerLink="/mapa-3d">Abrir el mapa 3D</a></p>
+    <button type="button" (click)="config.desactivarBeta()">Desactivar beta</button>
+  } @else {
+    <p>La función beta está apagada: para el público, el mapa 3D no existe.</p>
+    <button type="button" (click)="config.activarBeta()">Activar beta</button>
+  }
+</section>
+
+<p><button type="button" class="salir" (click)="salir()">Cerrar sesión</button></p>

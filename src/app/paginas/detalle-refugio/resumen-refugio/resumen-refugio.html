@@ -1,0 +1,10 @@
+@let r = refugio();
+
+<h3>Servicios de {{ r.nombre }}</h3>
+<ul>
+  @for (sv of r.servicio; track sv) {
+    <li>{{ sv }}</li>
+  } @empty {
+    <li>Sin servicios</li>
+  }
+</ul>

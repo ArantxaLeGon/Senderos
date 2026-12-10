@@ -1,0 +1,12 @@
+@let r = refugio();
+
+<h2>{{ r.nombre }}</h2>
+<p>Capacidad: {{ r.capacidad }} personas · {{ r.tieneAgua ? 'Con agua' : 'Sin agua' }}</p>
+<p><a routerLink="/refugios">← Todos los refugios</a></p>
+
+<nav class="pestanas" aria-label="Secciones del refugio">
+  <a routerLink="resumen" routerLinkActive="activa">Resumen</a>
+  <a routerLink="sendero" routerLinkActive="activa">Sendero</a>
+</nav>
+
+<router-outlet />

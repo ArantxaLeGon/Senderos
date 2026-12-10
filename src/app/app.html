@@ -1,0 +1,19 @@
+<header class="barra">
+  <h1>{{ titulo() }}</h1>
+  <nav aria-label="Principal">
+    <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+    <a routerLink="/senderos" routerLinkActive="activo">Senderos</a>
+    <a routerLink="/refugios" routerLinkActive="activo">Refugios</a>
+    <a routerLink="/favoritos" routerLinkActive="activo">Favoritos ({{ favoritos.total() }})</a>
+    <a routerLink="/guia" routerLinkActive="activo">Guía</a>
+    <a routerLink="/acerca" routerLinkActive="activo">Acerca</a>
+    <a routerLink="/contacto" routerLinkActive="activo">Contacto</a>
+    <a routerLink="/admin" routerLinkActive="activo">Guías</a>
+  </nav>
+</header>
+<main>
+  <router-outlet />
+</main>
+<footer>
+  {{ club() }} · {{ anio() }}
+</footer>

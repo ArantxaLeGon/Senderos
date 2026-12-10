@@ -1,0 +1,23 @@
+@let s = sendero();
+
+<h3>Resumen de {{ s.nombre }}</h3>
+<p>Región: {{ s.region }} · dificultad {{ s.dificultad }}</p>
+
+<h4>Refugios cercanos</h4>
+@if (refugios.cargando()) {
+  <p role="status">Cargando refugios…</p>
+} @else if (refugios.error()) {
+  <p role="alert">No pudimos cargar los refugios. Intenta de nuevo.</p>
+  <button type="button" (click)="refugios.reintentar()">Reintentar</button>
+} @else {
+  <ul>
+    @for (r of cercanos(); track r.id) {
+      <li>
+        <a [routerLink]="['/refugios', r.id]">{{ r.nombre }}</a>
+        · {{ r.capacidad }} personas{{ r.tieneAgua ? ' · con agua' : '' }}
+      </li>
+    } @empty {
+      <li>Este sendero aún no tiene refugios.</li>
+    }
+  </ul>
+}

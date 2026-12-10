@@ -1,0 +1,27 @@
+<h3>Opiniones sobre «{{ id() }}»</h3>
+
+@if (opiniones.isLoading()) {
+  <p role="status">Cargando opiniones…</p>
+} @else if (opiniones.error()) {
+  <p>Aún no hay opiniones de este sendero.</p>
+  <button type="button" (click)="opiniones.reload()">Reintentar</button>
+} @else {
+  <ul>
+    @for (o of opiniones.value(); track $index) {
+      <li><b>{{ o.autor }}</b> ({{ o.estrellas }}★): {{ o.texto }}</li>
+    } @empty {
+      <li>Aún no hay opiniones. ¡Escribe la primera!</li>
+    }
+  </ul>
+}
+
+@if (nuevas().length > 0) {
+  <h4>Tus opiniones</h4>
+  <ul>
+    @for (o of nuevas(); track $index) {
+      <li><b>{{ o.autor }}</b> ({{ o.estrellas }}★): {{ o.texto }}</li>
+    }
+  </ul>
+}
+
+<app-nueva-opinion (publicada)="publicar($event)" />

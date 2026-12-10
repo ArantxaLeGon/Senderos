@@ -1,0 +1,22 @@
+<h2>Refugios</h2>
+<p>Reservas solicitadas: {{ refugios.reservas().length }}</p>
+
+@if (nombresRecientes().length > 0) {
+  <p>Los refugios más recientes: {{ nombresRecientes().join(', ') }}</p>
+}
+
+@if (datos.cargando()) {
+  <p role="status">Cargando refugios…</p>
+} @else if (datos.error()) {
+  <p role="alert">No pudimos cargar los refugios. Intenta de nuevo.</p>
+  <button type="button" (click)="datos.reintentar()">Reintentar</button>
+} @else {
+  <section class="rejilla">
+    @for (r of refugios.todos(); track r.id) {
+      <app-tarjeta-refugio
+        [refugio]="r"
+        [reservado]="refugios.reservas().includes(r.id)"
+        (reservar)="refugios.alternarReserva($event)" />
+    }
+  </section>
+}

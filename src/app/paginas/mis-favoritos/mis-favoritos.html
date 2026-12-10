@@ -1,0 +1,19 @@
+<section class="favoritos">
+
+  <h2>Mis favoritos</h2>
+
+  @for (id of favoritos.lista(); track id) {
+    @let s = catalogo.buscar(id);
+
+    @if (s) {
+        <app-tarjeta-sendero
+            [sendero]="s"
+            [esFavorito]="true"
+            (favorito)="favoritos.alternar($event)"
+        />
+    }
+  } @empty {
+    <p class="vacio">Aún no has guardado senderos. Pulsa "Guardar" en uno.</p>
+   }
+
+</section>

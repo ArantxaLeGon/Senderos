@@ -1,0 +1,47 @@
+:root {
+  --fondo: #d0c4b0;      /* arena (tu color) */
+  --superficie: #faf7f0; /* tarjetas, crema claro */
+  --borde: #b5a78f;      /* bordes sobre arena */
+  --verde: #0f3d2e;      /* encabezado y botones */
+  --verde-hover: #1a5c45;
+  --texto: #1c2b24;
+  --suave: #e6dcc8;      /* fondos secundarios */
+
+    /* Marca */
+  --verde: #0f3d2e;
+  --verde-hover: #1a5c45;
+
+  /* Tarjetas */
+  --tarjeta-fondo: #fff;
+  --tarjeta-borde: #d5e0da;
+  --tarjeta-titulo: #0f3d2e;
+  --tarjeta-texto: #1c2b24;
+
+  /* Píldoras y fondos suaves */
+  --suave: #d9f5e3;
+  --suave-claro: #f1f8f4;
+
+  /* Dificultad */
+  --baja: #d7f5df;
+  --media: #fff1c2;
+  --alta: #ffd9d6;
+
+  /* Peligro */
+  --peligro: #b3261e;
+  --peligro-suave: #fdecea;
+}
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  margin: 0;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+a {
+  color: var(--verde);
+}
+
+a:hover {
+  color: var(--verde-hover);
+}

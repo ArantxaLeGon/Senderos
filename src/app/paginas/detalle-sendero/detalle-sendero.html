@@ -1,0 +1,22 @@
+@let s = sendero();
+
+<h2> {{ s.nombre }} </h2>
+<p> {{ s.descripcion }} </p>
+<p> {{ s.distanciaKm }} km · {{ s.desnivelM }} m de desnivel</p>
+
+<p class="acciones">
+    <button type="button" (click)="volver()">Ver senderos parecidos.</button>
+    <button type="button" (click)="volverALista()">Volver a la lista</button>
+</p>
+
+<!-- Enlaces SIN barra inicial: son relativos al detalle (/senderos/:id/resumen) -->
+<nav class="pestanas" aria-label="Secciones del sendero">
+    <a routerLink="resumen" routerLinkActive="activa">Resumen</a>
+    <a routerLink="opiniones" routerLinkActive="activa">Opiniones</a>
+    <a routerLink="mapa" routerLinkActive="activa">Mapa</a>
+    <a routerLink="fotos" routerLinkActive="activa">Fotos</a>
+    <a routerLink="planear" routerLinkActive="activa">Planear salida</a>
+</nav>
+
+<!-- Segundo outlet: aquí se pintan las pestañas hijas -->
+<router-outlet />

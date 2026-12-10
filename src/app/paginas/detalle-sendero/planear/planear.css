@@ -1,0 +1,42 @@
+form {
+  display: grid;
+  gap: 8px;
+  max-width: 420px;
+  padding: 16px;
+  background: var(--tarjeta-fondo);
+  border: 1px solid var(--tarjeta-borde);
+  border-radius: 8px;
+}
+
+label {
+  display: grid;
+  gap: 4px;
+  font-weight: 600;
+}
+
+input {
+  padding: 6px 8px;
+  font: inherit;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+}
+
+.error {
+  color: var(--peligro);
+}
+
+.exito {
+  padding: 8px 14px;
+  background: var(--baja);
+  border-radius: 8px;
+}
+
+button {
+  justify-self: start;
+  padding: 8px 16px;
+  background: var(--verde);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}

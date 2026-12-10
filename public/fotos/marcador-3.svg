@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140" role="img" aria-label="Marcador de foto 3">
+  <rect width="200" height="140" fill="#e6dcc8"/>
+  <path d="M0 140 L60 50 L95 95 L130 40 L200 140 Z" fill="#0f3d2e"/>
+  <circle cx="160" cy="30" r="12" fill="#fff1c2"/>
+  <text x="100" y="128" font-family="Verdana, sans-serif" font-size="12" text-anchor="middle" fill="#fff">Foto 3</text>
+</svg>

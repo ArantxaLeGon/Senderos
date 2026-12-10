@@ -1,0 +1,8 @@
+<h3>Fotos de «{{ id() }}»</h3>
+<section class="galeria">
+  @for (f of marcadores(); track f.src) {
+    <figure>
+      <img [src]="f.src" [alt]="f.alt" width="200" height="140" />
+    </figure>
+  }
+</section>

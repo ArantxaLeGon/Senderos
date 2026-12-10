@@ -1,0 +1,33 @@
+:host {
+  display: block;
+  padding: 16px;
+}
+
+.consejos {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+}
+
+.consejos li {
+  counter-increment: paso;
+  padding: 16px;
+  background: var(--tarjeta-fondo);
+  border: 1px solid var(--tarjeta-borde);
+  border-radius: 8px;
+}
+
+.consejos h3 {
+  margin: 0 0 4px;
+  color: var(--tarjeta-titulo);
+}
+
+.consejos h3::before {
+  content: counter(paso) '. ';
+}
+
+.consejos p {
+  margin: 0;
+}

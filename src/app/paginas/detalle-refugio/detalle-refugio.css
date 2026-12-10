@@ -1,0 +1,23 @@
+:host {
+  display: block;
+  padding: 16px;
+}
+
+.pestanas {
+  display: flex;
+  gap: 4px;
+  margin: 16px 0;
+  border-bottom: 2px solid var(--borde);
+}
+
+.pestanas a {
+  padding: 8px 16px;
+  color: var(--verde);
+  text-decoration: none;
+  border-radius: 8px 8px 0 0;
+}
+
+.pestanas a.activa {
+  background: var(--verde);
+  color: #fff;
+}

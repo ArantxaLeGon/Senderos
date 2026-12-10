@@ -1,0 +1,19 @@
+:host {
+  display: block;
+  padding: 16px;
+}
+
+button {
+  padding: 8px 16px;
+  background: var(--verde);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.salir {
+  background: var(--tarjeta-fondo);
+  color: var(--peligro);
+  border: 1px solid var(--peligro);
+}

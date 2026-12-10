@@ -1,0 +1,11 @@
+<h3>Sendero asociado</h3>
+@if (catalogo.cargando()) {
+  <p role="status">Cargando sendero…</p>
+} @else if (sendero(); as s) {
+  <p>
+    <a [routerLink]="['/senderos', s.id]">{{ s.nombre }}</a>
+    · {{ s.distanciaKm }} km · {{ s.desnivelM }} m de desnivel
+  </p>
+} @else {
+  <p>No encontramos el sendero de este refugio.</p>
+}

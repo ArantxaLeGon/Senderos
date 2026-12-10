@@ -1,0 +1,31 @@
+@let r = refugio();
+
+<article [class.reservado]="reservado()">
+  <h3><a [routerLink]="['/refugios', r.id]">{{ r.nombre }}</a></h3>
+  <p>Capacidad: {{ r.capacidad }}</p>
+
+  @if (r.tieneAgua) {
+    <p>Con agua</p>
+  }
+
+  <ul>
+    @for (sv of r.servicio; track sv) {
+      <li>
+        @switch (sv) {
+          @case ('camas') { Camas }
+          @case ('cocina') { Cocina }
+          @case ('baño') { Baño }
+        }
+      </li>
+    } @empty {
+      <li>Sin servicios</li>
+    }
+  </ul>
+
+  <button
+    type="button"
+    [class.reservado]="reservado()"
+    (click)="reservar.emit(r.id)">
+    {{ reservado() ? 'Cancelar reserva' : 'Reservar' }}
+  </button>
+</article>

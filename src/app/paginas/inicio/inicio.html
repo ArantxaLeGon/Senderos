@@ -1,0 +1,43 @@
+<h2>Bienvenida al club</h2>
+<p>Rutas de montaña seguras, con sus refugios y consejos.</p>
+
+<h2>Senderos destacados</h2>
+@if (catalogo.cargando()) {
+  <p role="status">Cargando senderos…</p>
+} @else if (catalogo.error()) {
+  <p role="alert">No pudimos cargar los senderos. Intenta de nuevo.</p>
+} @else {
+  <section class="rejilla">
+    @for (s of destacados(); track s.id) {
+      <app-tarjeta-sendero
+        [sendero]="s"
+        [esFavorito]="favoritos.esFavorito(s.id)"
+        (favorito)="favoritos.alternar($event)" />
+    }
+  </section>
+}
+
+<section class="mochila">
+  <h2>Mochila</h2>
+  <p class="faltan">Te faltan {{ mochila.faltan() }} objetos</p>
+
+  <div class="acciones">
+    <button type="button" (click)="mochila.agregar('Agua')">+ Agua</button>
+    <button type="button" (click)="mochila.agregar('Linterna')">+ Linterna</button>
+  </div>
+
+  <ul>
+    @for (i of mochila.lista(); track $index) {
+      <li [class.listo]="i.listo">
+        <span>{{ i.nombre }}</span>
+        @if (!i.listo) {
+          <button type="button" class="marcar" (click)="mochila.marcar(i.nombre)">Marcar</button>
+        } @else {
+          <span class="ok">✔</span>
+        }
+      </li>
+    } @empty {
+      <li class="vacio">La mochila está vacía.</li>
+    }
+  </ul>
+</section>

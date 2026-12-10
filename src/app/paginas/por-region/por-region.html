@@ -1,0 +1,11 @@
+<h2>Senderos en «{{ region() }}»</h2>
+<section class="rejilla">
+  @for (s of visibles(); track s.id) {
+    <app-tarjeta-sendero
+      [sendero]="s"
+      [esFavorito]="favoritos.esFavorito(s.id)"
+      (favorito)="favoritos.alternar($event)" />
+  } @empty {
+    <p>No conocemos senderos en esa región.</p>
+  }
+</section>
