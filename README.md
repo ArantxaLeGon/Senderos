@@ -1,58 +1,56 @@
-# Senderos
+# 🏔️ Senderos
 
-Aplicación web de un club de montaña para explorar senderos y refugios, hecha con **Angular 22** como proyecto de la guía *Rutas en Angular 22*.
+Aplicación web de un club de montaña para explorar senderos y refugios. Está hecha con **Angular 22** como proyecto de la guía *Rutas en Angular 22*. El club y sus datos son de ficción.
 
-**Autora:** Arantxa · Programa ADSO · SENA · ficha 3409872
+**Autora:** Arantxa · Programa ADSO · SENA · Ficha 3409872
 
-## Qué hace
+## Funcionalidades
 
-- Lista de senderos con filtro por dificultad y orden por distancia o por nombre. Ambos quedan guardados en la URL, así que cualquier enlace abre la lista ya filtrada.
-- Detalle de cada sendero con pestañas: resumen con refugios cercanos, opiniones (con formulario), mapa, fotos y planear salida.
-- Senderos por región, favoritos con aviso cuando no hay ninguno y una mochila de objetos.
-- Refugios con detalle y una pestaña diferida con su sendero asociado.
-- Formulario de contacto y formulario para planear una salida, con aviso si se sale con cambios sin guardar.
-- Zona de guías protegida con inicio de sesión que devuelve a la página a la que se iba.
-- Mapa 3D en beta, oculto para el público (aparece como página no encontrada).
-- Página 404 propia que muestra la dirección escrita.
+- **Senderos:** lista con filtro por dificultad y orden por distancia o nombre. Ambos se guardan en la URL, así que un enlace abre la lista ya filtrada.
+- **Detalle:** pestañas de resumen (con refugios cercanos), opiniones, mapa, fotos y planear salida.
+- **Refugios:** lista y detalle de cada uno, con su sendero asociado.
+- **Extras:** senderos por región, favoritos, mochila y contacto.
+- **Formularios:** validación y aviso antes de salir con cambios sin guardar.
+- **Zona de guías:** requiere iniciar sesión y devuelve a la página a la que se iba. El acceso es simulado, no es seguridad real.
+- **Mapa 3D (beta):** oculto para el público.
+- **Página 404:** muestra la dirección que se escribió.
 
 ## Tecnologías
 
-- Angular 22 (componentes standalone, signals, control flow `@if` / `@for`)
-- Enrutamiento: rutas hijas, carga diferida, guards, resolvers y parámetros como inputs
-- Signal Forms (`@angular/forms/signals`)
-- `httpResource` para cargar datos desde archivos JSON
-- Vitest para las pruebas
+| Tecnología | Uso |
+|---|---|
+| Angular 22 | Componentes standalone, signals, `@if` y `@for` |
+| Angular Router | Rutas hijas, carga diferida, guards y resolvers |
+| Signal Forms | Formularios y validación |
+| `httpResource` | Carga de datos desde archivos JSON |
+| Vitest | Pruebas |
 
-## Cómo ejecutarlo
+## Instalación
 
-Requiere Node.js 22 o superior.
+**Requisitos:** Node.js `^22.22.3`, `^24.15.0` o `^26.0.0`.
 
 ```bash
+git clone https://github.com/ArantxaLeGon/Senderos.git
+cd Senderos
 npm install
-ng serve
+npx ng serve
 ```
 
 Abre http://localhost:4200
 
-## Pruebas
+## Comandos
 
-```bash
-ng test --watch=false
-```
+| Comando | Qué hace |
+|---|---|
+| `npx ng serve` | Inicia la app en local |
+| `npx ng test --watch=false` | Ejecuta las pruebas |
+| `npx ng build` | Compila en `dist/arena-u/browser` |
+| `npx serve -s dist/arena-u/browser` | Prueba la versión compilada |
 
-Hay 120 pruebas: rutas con navegación real, guards, resolvers, formularios y servicios (con un servidor HTTP falso, incluido el caso de error 500).
+## Pruebas y rendimiento
 
-## Compilar para publicar
-
-```bash
-ng build
-```
-
-La salida queda en `dist/arena-u/browser`. Como es una aplicación de una sola página, el servidor debe devolver `index.html` para cualquier ruta. Para probarlo en local:
-
-```bash
-npx serve -s dist/arena-u/browser
-```
+- **120 pruebas** en 32 archivos: rutas, guards, resolvers, formularios y servicios, incluido el error 500.
+- **Paquete inicial:** 85,58 kB de transferencia.
 
 ## Rutas
 
@@ -60,35 +58,43 @@ npx serve -s dist/arena-u/browser
 |---|---|
 | `/` | Inicio |
 | `/senderos` | Lista (`?dificultad=`, `?orden=`) |
-| `/senderos/:id` | Detalle con pestañas `resumen`, `opiniones`, `mapa`, `fotos`, `planear` |
+| `/senderos/:id` | Detalle: `resumen`, `opiniones`, `mapa`, `fotos`, `planear` |
 | `/regiones/:region` | Senderos de una región |
 | `/refugios` | Lista de refugios |
-| `/refugios/:id` | Detalle con pestañas `resumen` y `sendero` |
-| `/favoritos` | Favoritos (si no hay, redirige a la lista con aviso) |
+| `/refugios/:id` | Detalle: `resumen`, `sendero` |
+| `/favoritos` | Favoritos (si no hay, lleva a la lista con un aviso) |
 | `/guia` | Guía de seguridad |
 | `/acerca` | Acerca del club |
-| `/contacto` | Formulario de contacto |
+| `/contacto` | Contacto |
 | `/login` | Acceso para guías |
 | `/admin` | Panel de guías (requiere sesión) |
-| `/mapa-3d` | Mapa 3D (solo con la función beta activa) |
+| `/mapa-3d` | Mapa 3D (solo con la beta activa) |
 | `**` | Página no encontrada |
 
 ## Estructura
 
 ```
 src/app/
-  admin/         zona de guías (carga diferida)
-  componentes/   tarjetas, insignia de distancia, formulario de opinión
-  datos/         datos de ejemplo usados en las pruebas
-  guardas/       sesión, favoritos, beta y cambios sin guardar
-  modelos/       tipos: Sendero, Refugio, Opinion, Salida
-  paginas/       una carpeta por página
-  pruebas/       ayudas compartidas para las pruebas
-  resolvers/     cargan el sendero o refugio antes de pintar la página
-  servicios/     catálogo, refugios, favoritos, mochila, sesión, config, salidas
-  utilidades/    funciones pequeñas (slug de regiones)
+├── admin/        zona de guías
+├── componentes/  piezas reutilizables
+├── datos/        datos de ejemplo para pruebas
+├── guardas/      sesión, favoritos, beta y cambios sin guardar
+├── modelos/      tipos de datos
+├── paginas/      una carpeta por página
+├── pruebas/      ayudas para las pruebas
+├── resolvers/    cargan datos antes de mostrar la página
+├── servicios/    estado y acceso a datos
+└── utilidades/   funciones pequeñas
 public/
-  datos/         senderos.json, refugios.json y opiniones por sendero
-  fotos/         imágenes de marcador de posición
-docs/            bitácora del taller y capturas
+├── datos/        archivos JSON
+└── fotos/        imágenes de ejemplo
+docs/             bitácora y capturas
 ```
+
+## Publicación
+
+Es una aplicación de una sola página: el servidor debe devolver `index.html` en cualquier ruta.
+
+## Documentación
+
+La evidencia del taller está en la [bitácora](docs/BITACORA.md).
